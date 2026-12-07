@@ -23,7 +23,11 @@
                     'items':
                     [
                         [{foreach from=$gtmArticles item="gtmBasketItem" name="gtmArticles"}]
-                        [{assign var="gtmPurchaseItemPriceObject"   value=$gtmBasketItem->getPrice()}]
+                        [{if $gtmOrder->isNettoMode()}]
+                            [{assign var="gtmPurchaseItemUnitPrice" value=$gtmBasketItem->getFieldData("oxnprice")}]
+                        [{else}]
+                            [{assign var="gtmPurchaseItemUnitPrice" value=$gtmBasketItem->getFieldData("oxbprice")}]
+                        [{/if}]
                         [{assign var="gtmPurchaseItem"              value=$gtmBasketItem->getArticle()}]
                         [{assign var="gtmPurchaseItemCategory"      value=$gtmPurchaseItem->getCategory()}]
                         [{assign var="gtmManufacturer"              value=$gtmPurchaseItem->getManufacturer()}]
@@ -43,7 +47,7 @@
                             'item_category4':   '[{$gtmPurchaseItemCategory->getSplitCategoryArray(3, true)|escape:'quotes'}]',
                             'item_list_name':   '[{$gtmPurchaseItemCategory->getSplitCategoryArray()}]',
                             [{/if}]
-                            [{oxhasrights ident="SHOWARTICLEPRICE"}]'price':            [{$gtmPurchaseItemPriceObject->getPrice()}],[{/oxhasrights}]
+                            [{oxhasrights ident="SHOWARTICLEPRICE"}]'price':            [{$gtmPurchaseItemUnitPrice}],[{/oxhasrights}]
                             'quantity':         [{$gtmBasketItem->getFieldData("oxamount")}],
                             'position':         [{$smarty.foreach.gtmArticles.iteration}]
                         }[{if !$smarty.foreach.gtmArticles.last}],[{/if}]

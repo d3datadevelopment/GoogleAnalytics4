@@ -21,7 +21,7 @@
             'items':
             [
             [{foreach from=$oxcmp_basket->getContents() item=basketitem name=gtmCartContents  key=basketindex}]
-            [{assign var="d3oItemPrice" value=$basketitem->getPrice()}]
+            [{assign var="d3oItemPrice" value=$basketitem->getUnitPrice()}]
             [{assign var="gtmBasketItem" value=$basketitem->getArticle()}]
             [{assign var="gtmBasketItemCategory" value=$gtmBasketItem->getCategory()}]
             [{assign var="gtmManufacturer"  value=$gtmBasketItem->getManufacturer()}]
